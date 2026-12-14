@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS games (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), config jsonb NOT NULL, created_at timestamptz DEFAULT now())
