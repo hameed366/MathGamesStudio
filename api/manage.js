@@ -1,0 +1,3 @@
+import {db} from "hatchable";
+export const access = "admin";
+export default async function(req,res){if(req.method==="GET"){const {rows}=await db.query("SELECT * FROM games ORDER BY created_at DESC");return res.json(rows)}let c=req.body;if(!c||typeof c.name!=="string"||!c.name.trim()||c.name.length>100||!Array.isArray(c.topics)||!c.topics.length||c.topics.some(k=>!Number.isInteger(k)||k<0||k>10)||!/^#[0-9a-f]{6}$/i.test(c.bg)||!/^#[0-9a-f]{6}$/i.test(c.accent))return res.status(400).json({error:"Invalid configuration"});const {rows}=await db.query("INSERT INTO games(config) VALUES ($1::jsonb) RETURNING id",[JSON.stringify(c)]);res.json(rows[0])}
